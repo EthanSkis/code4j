@@ -1,0 +1,172 @@
+IMPROVEMENT LOG — johnspilotrosj.github.io
+===========================================
+
+Scope: Full redesign of index.html (the only file referenced by the live
+site). style.css and script.js are unreferenced leftovers and were left
+untouched.
+
+
+1. 3D SCENE (Three.js)
+----------------------
+- Replaced the flat cyan sky with a custom shader gradient dome
+  (deep indigo → plum → ember horizon) for a cinematic dusk mood.
+- Added a sun sprite with additive bloom glow, low on the horizon.
+- Added 7 drifting cloud sprites (procedural canvas textures) that
+  animate across the skyline.
+- Added distant dark hills behind the house for atmospheric depth.
+- Added fog (dusk plum) to fade distant geometry naturally.
+- Upgraded every material from MeshPhong to MeshStandard for
+  physically-based lighting response.
+- Tightened tone mapping (ACES filmic) and sRGB output encoding.
+
+Lighting rig
+- Warm directional sun (golden-hour tint, strong shadows, PCF soft).
+- Hemisphere light (sky warm / ground cool) for natural fill.
+- Purple ambient tint to match the sky.
+- Plum rim light for edge separation.
+- Orange ground-bounce light.
+- Warm point light at the porch lamp with emissive lamp ball.
+
+
+2. ENVIRONMENT
+--------------
+- Grass plane now has gentle vertex-displaced undulation instead of
+  a dead-flat mesh.
+- Scattered darker grass patches across the lawn for texture variation.
+- Added a stone path (8 flagstones) leading from the house to the
+  mailbox pad.
+- Scattered ~80 small emissive flowers in 5 mixed hues around the
+  lawn for life and color.
+- Added 6 procedural trees (trunk cylinder + 5 layered foliage spheres
+  each) at varied scales around the property.
+- Added 6 bushes along the fence line.
+- Kept picket fence but tightened proportions and added pyramidal tips.
+
+House
+- Kept the red silhouette, upgraded detail.
+- Windows: added mullion crossbars, warm emissive glass, dark shutters
+  flanking each window.
+- Front door: kept frame + glass transom, added golden porch light
+  and glowing lamp ball casting illumination at dusk.
+- Stone chimney now uses a warmer weathered color.
+
+Road / sidewalk
+- Added seam lines across the sidewalk at 2m intervals.
+- Warmer dashed center line on the road (subtle emissive).
+- Darker, more realistic asphalt color.
+
+
+3. MAILBOX
+----------
+- Added a hinged, openable front door.
+  - Swings open on click (animated with smooth tween).
+  - Brass knob (metallic standard material).
+  - Painted address plate ("№ 1924") on the door.
+- Added bevel edges to the extruded body for softer silhouettes.
+- Upgraded pad to a slightly larger, two-tier stone disc.
+- Refined seam trim and bottom strip.
+- Hover state darkens emissive for feedback.
+
+
+4. FLAG
+-------
+- Panel texture now has a subtle white border for print-feel.
+- Hover adds emissive glow to signal interactivity.
+- Animation kept smooth with easing.
+
+
+5. CAMERA
+---------
+- Parallax drag: mouse-drag on the canvas orbits the view more
+  freely (in addition to passive mouse look).
+- Touch look-around: single-finger drag rotates the view on mobile.
+- Camera pushes in slightly when the mailbox opens, for emphasis.
+
+
+6. TYPOGRAPHY
+-------------
+- Added Inter (sans) + Fraunces (display serif italic) + kept
+  Courier Prime (mono accents).
+- Name plate: new "Est. 2024 — Independent Studio" eyebrow, mixed-
+  weight serif italic wordmark, refined tag line.
+- Consistent type hierarchy across all overlays (kicker + title +
+  body + meta), with letterspacing tuned per role.
+
+
+7. UI — TOP BAR & FOOTER
+------------------------
+- New minimal top bar: "JS · STUDIO" mark left, live NYC clock right
+  (updates every 30s).
+- Footer: pulse dot + full name left, copyright right, with
+  backdrop blur and gradient fade.
+
+
+8. UI — INTERIOR OVERLAY
+------------------------
+- Redesigned as a stationery "inbox" instead of generic cards.
+- Kicker: "✉ Inbox · 2 items waiting".
+- Title: "You've got mail." in serif italic + roman mix.
+- Two "letter" cards (Pricing, Availability):
+  - Stamp-style kicker ("Letter № 01").
+  - Large serif title + body copy + "Open envelope →" CTA.
+  - Gold top-edge highlight and dashed circle flourish on hover.
+  - Hover gradient wash (gold + plum).
+- Meta footer with email and "Esc to close" hint.
+- Close button restyled as bordered pill with arrow nudge on hover.
+- Dark dialog background uses radial plum + deep ink for depth.
+
+
+9. UI — INQUIRY (CONTACT) PAGE
+------------------------------
+- Restyled as a single elegant card with gold top-edge accent.
+- Two-column name/phone row on desktop, stacked on mobile.
+- Textarea for project & service (richer than a single input).
+- Gold gradient submit button with shadow glow.
+- Focus states highlight the label in gold and add a soft
+  box-shadow ring on the input.
+- Email format validation (not just non-empty).
+- Shake + red border on invalid fields.
+- Success banner ("✓ Message sent. I'll reply within two business
+  days.") with fade-in animation.
+- Back button with arrow nudge on hover.
+
+
+10. CURSOR
+----------
+- Upgraded from a single dot to a dual-layer cursor:
+  ring + center dot, screen-blended, with easing on enter.
+- Ring grows and fills lightly when hovering the mailbox or flag.
+- Cursor hidden on touch devices (@media hover/pointer guard).
+
+
+11. ACCESSIBILITY & UX
+----------------------
+- Added aria-hidden toggling on both dialog overlays.
+- ESC key closes whichever overlay is topmost.
+- Click-outside overlay closes it.
+- Auto-focus first form field when inquiry opens.
+- Hints auto-dismiss after first interaction.
+- Form autocomplete attributes (name, tel, email).
+- Mobile: touch event path for opening the mailbox / flag.
+- Responsive breakpoints at 700px and 480px (single-column cards,
+  tighter padding, hidden NYC clock on narrow screens).
+- Meta theme-color for mobile chrome/safari UI tinting.
+- Vignette overlay for subtle cinematic framing without blocking
+  interactions.
+
+
+12. CODE QUALITY
+----------------
+- Organized the script into labeled sections (cursor/clock, scene,
+  lighting, materials, geometry groups, interaction, UI, form,
+  camera loop).
+- Removed dead state and duplicated color definitions.
+- Centralized overlay open/close logic and keyboard/close-on-
+  backdrop handling.
+- Added preconnect hints for Google Fonts.
+
+
+FILES TOUCHED
+-------------
+- index.html — full rewrite
+- CNAME, style.css, script.js — unchanged
